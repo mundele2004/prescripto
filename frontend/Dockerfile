@@ -7,4 +7,4 @@ RUN npm install
 COPY . .
 
 RUN npm install pm2 -g
-CMD ["pm2", "start", "npm", "--name", "frontend", "--", "run", "dev", "--", "--host"]
+CMD ["pm2-runtime", "npm", "--name", "admin", "--", "run", "dev", "--", "--host"]

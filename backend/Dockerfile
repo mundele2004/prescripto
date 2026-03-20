@@ -1,4 +1,4 @@
-FROM node:latest AS build
+FROM node:22
 
 WORKDIR /backend 
 
@@ -7,5 +7,5 @@ RUN npm install
 COPY . .
 
 RUN npm install pm2 -g
-CMD ["pm2-runtime", "server.js", "--name", "backend"] 
-CMD ["pm2", "run", "backend"]
+EXPOSE 4000
+CMD ["pm2-runtime", "server.js", "--name", "backend"]

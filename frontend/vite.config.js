@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [react()],
   server:{
     host: true,
-    port: 5173,
-    allowedHosts: ["user.thesahilsuman.online"]
+    port: process.env.PORT,
+    allowedHosts: [process.env.VITE_FRONTEND_URL]
 }
 })

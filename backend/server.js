@@ -17,8 +17,8 @@ connectCloudinary()
 app.use(express.json())
 app.use(cors({
   origin: [
-    "https://prescripto-weld-one.vercel.app",
-    "https://prescripto-kjdg.vercel.app"
+    "process.env.FRONTEND_URL",
+    "process.env.ADMIN_URL"
   ],
   credentials: true
 }))

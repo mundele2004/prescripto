@@ -4,6 +4,8 @@ services:
 
   backend:
     build: ./backend
+    env_file:
+      - ./backend/.env
     ports:
       - 4000:4000
     command: ["pm2", "start", "backend"]
@@ -13,6 +15,8 @@ services:
 
   frontend:
     build: ./frontend
+    env_file:
+      - ./frontend/.env
     ports:
       - 5173:5173
     command: ["pm2", "start", "frontend"]
@@ -22,6 +26,8 @@ services:
      
   admin:
     build: ./admin
+    env_file:
+      - ./admin/.env
     ports:
       - 5174:5174
     command: ["pm2", "start", "admin"]

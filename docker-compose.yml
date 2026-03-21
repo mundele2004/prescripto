@@ -9,7 +9,6 @@ services:
     ports:
       - 4000:4000 
     #command: ["pm2", "start", "backend"]
-    restart: always
     networks:
      - prescripto
 
@@ -20,7 +19,6 @@ services:
     ports:
       - 5173:5173
     #command: ["pm2", "start", "frontend"]
-    restart: always
     networks:
      - prescripto
      

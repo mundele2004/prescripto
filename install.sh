@@ -1,8 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
-sudo apt update /dev/null 2>&1   # to hide output and error
-sudo apt upgrade -y /dev/null 2>&1
+sudo apt update    # to hide output and error
+sudo apt upgrade -y 
 
 
 if ! command -v git &> /dev/null; then

@@ -29,8 +29,8 @@ pipeline {
                 sh '''
                 cd prescripto
                 sudo docker-compose down || true
-                echo "force clean if needed..."
-                docker rm -f $(docker ps -aq) || true
+                // echo "force clean if needed..."
+                // docker rm -f $(docker ps -aq) || true
                 docker system prune -af
                 docker compose build --no-cache
                 docker compose up -d

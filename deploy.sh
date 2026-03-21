@@ -55,6 +55,10 @@ sudo nginx -t
 echo "🔄 Reloading Nginx..."
 sudo systemctl reload nginx
 
+echo "installing certbot fot ssl ......"
+sudo apt update
+sudo apt install -y certbot python3-certbot-nginx
+
 echo "🔒 Generating SSL certificates..."
 sudo certbot --nginx \
 -d $DOMAIN1 \

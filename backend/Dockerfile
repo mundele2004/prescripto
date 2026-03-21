@@ -8,4 +8,4 @@ COPY . .
 
 RUN npm install pm2 -g
 EXPOSE 4000
-CMD ["pm2-runtime", "server.js", "--name", "backend"]
+CMD ["pm2-runtime", "start", "server.js", "--name", "backend"]

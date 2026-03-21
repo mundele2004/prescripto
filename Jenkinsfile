@@ -30,8 +30,8 @@ pipeline {
                 cd prescripto
                 sudo docker-compose down || true
                 sudo docker system prune -af
-                sudo docker compose build --no-cache
-                sudo docker compose up -d
+                sudo docker-compose build --no-cache
+                sudo docker-compose up -d
                 echo Deployment completed successfully!
                 echo frontend:- user.thesahilsuman.online
                 echo admin:- admin.thesailsuman.online

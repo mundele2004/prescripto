@@ -32,7 +32,8 @@ pipeline {
                 echo "force clean if needed..."
                 docker rm -f $(docker ps -aq) || true
                 docker system prune -af
-                sudo docker-compose up -d --build --no-cache
+                docker compose build --no-cache
+                docker compose up -d
                 echo Deployment completed successfully!
                 echo frontend:- user.thesahilsuman.online
                 echo admin:- admin.thesailsuman.online

@@ -55,21 +55,24 @@ sudo nginx -t
 echo "🔄 Reloading Nginx..."
 sudo systemctl reload nginx
 
-echo "installing certbot fot ssl ......"
-sudo apt update
-sudo apt install -y certbot python3-certbot-nginx
+if ! command -v certbot &> /dev/null; then
+    echo "Installing Certbot..."
+    sudo apt install -y certbot python3-certbot-nginx
+    
+    echo "🔒 Generating SSL certificates..."
+    sudo certbot --nginx \
+    -d $DOMAIN1 \
+    -d $DOMAIN2 \
+    --non-interactive \
+    --agree-tos \
+    -m $EMAIL \
+    --redirect
+    
+    echo "🔄 Testing auto-renew..."
+    sudo certbot renew --dry-run
+fi
 
-echo "🔒 Generating SSL certificates..."
-sudo certbot --nginx \
--d $DOMAIN1 \
--d $DOMAIN2 \
---non-interactive \
---agree-tos \
--m $EMAIL \
---redirect
 
-echo "🔄 Testing auto-renew..."
-sudo certbot renew --dry-run
 
 echo "https://$DOMAIN1"
 echo "https://$DOMAIN2"

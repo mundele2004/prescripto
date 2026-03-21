@@ -4,7 +4,11 @@ pipeline {
     }
 
     stages {
-
+        stage("Installation") {
+            steps {
+                git 'https://github.com/your-repo/app.git'
+            }
+        }
         stage('Clone Code') {
             steps {
                 git 'https://github.com/your-repo/app.git'

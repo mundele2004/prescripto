@@ -37,7 +37,7 @@ pipeline {
             }
         }
 
-        stage("Reverse proxy $ ssl setup") {
+        stage("Reverse proxy & ssl setup") {
             steps {
                 sh '''
                 cd prescripto

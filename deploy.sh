@@ -2,9 +2,9 @@
 set -euo pipefail
 
 DOMAIN1="user.thesahilsuman.online"
-FRONTEND="http://localhost:5173"
+FRONTEND="http://65.0.86.170:5173"
 DOMAIN2="admin.thesahilsuman.online"
-ADMIN="http://localhost:5174"
+ADMIN="http://65.0.86.170:5174"
 EMAIL="sahilsuman890@gmail.com"
 
 if ! command -v nginx >/dev/null 2>&1; then

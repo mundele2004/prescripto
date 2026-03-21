@@ -58,9 +58,10 @@ sudo systemctl reload nginx
 if ! command -v certbot &> /dev/null; then
     echo "Installing Certbot..."
     sudo apt install -y certbot python3-certbot-nginx
-    
-    echo "🔒 Generating SSL certificates..."
-    sudo certbot --nginx \
+fi
+
+echo "🔒 Generating SSL certificates..."
+sudo /usr/bin/certbot --nginx \
     -d $DOMAIN1 \
     -d $DOMAIN2 \
     --non-interactive \
@@ -70,8 +71,6 @@ if ! command -v certbot &> /dev/null; then
     
     echo "🔄 Testing auto-renew..."
     sudo certbot renew --dry-run
-fi
-
 
 
 echo "https://$DOMAIN1"

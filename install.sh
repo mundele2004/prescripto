@@ -15,9 +15,9 @@ if ! command -v docker &> /dev/null; then
     sudo systemctl enable docker
     sudo systemctl start docker
     if systemctl is-active --quiet docker; then
-      printx "Docker is Running..."
+      echo "Docker is Running..."
     else
-      printx "Docker not Running.... and Exiting..."
+      echo "Docker not Running.... and Exiting..."
       exit 1
     fi
 fi

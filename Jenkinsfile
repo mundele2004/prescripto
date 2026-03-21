@@ -1,7 +1,5 @@
 pipeline {
-    agent {
-      label 'prescripto'
-    }
+    agent { label 'prescripto' }
 
     stages {
         stage("Installation") {
@@ -23,22 +21,35 @@ pipeline {
                 '''
             }
         }
-
+        stage('Check Environment Files') {
+            steps {
+                sh '''
+                cd prescripto
+                for dir in backend frontend admin; do
+                    if [ ! -f "$dir/.env" ]; then
+                        echo "ERROR: $dir/.env missing!"
+                        exit 1
+                    fi
+                done
+                '''
+            }
+        }
         stage('Build and Run Docker Image') {
             steps {
                 sh '''
                 cd prescripto
-                sudo docker-compose down || true
-                sudo docker system prune -af
-                sudo docker-compose build --no-cache
-                sudo docker-compose up -d
-                echo Deployment completed successfully!
-                echo frontend:- user.thesahilsuman.online
-                echo admin:- admin.thesailsuman.online
+                docker-compose down --remove-orphans
+                docker system prune -f
+                docker-compose build --no-cache
+                docker-compose up -d
+                sleep 5
+                docker-compose ps
+                echo "Deployment completed successfully!"
+                echo "frontend:- user.thesahilsuman.online"
+                echo "admin:- admin.thesahilsuman.online"
                 '''
             }
         }
-
         stage("Reverse proxy & ssl setup") {
             steps {
                 sh '''

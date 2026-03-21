@@ -30,7 +30,7 @@ services:
       - ./admin/.env
     ports:
       - 5174:5174
-    command: ["pm2", "start", "admin"]
+    # command: ["pm2", "start", "admin"]
     restart: always
     networks:
       - prescripto

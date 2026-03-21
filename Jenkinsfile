@@ -6,24 +6,44 @@ pipeline {
     stages {
         stage("Installation") {
             steps {
-                git 'https://github.com/your-repo/app.git'
+                sh "sudo chmod +x install.sh"
+                sh "./install.sh"
             }
         }
         stage('Clone Code') {
             steps {
-                git 'https://github.com/your-repo/app.git'
+                sh '''
+                if [ -d "prescripto" ]; then
+                    echo "Pulling latest code..."
+                    git pull origin dev
+                else
+                    echo "Cloning repo..."
+                    git clone -b dev https://github.com/the-sahilsuman/prescripto.git
+                fi
+                '''
             }
         }
 
-        stage('Build Docker Image') {
+        stage('Build and Run Docker Image') {
             steps {
-                sh 'docker build -t my-app .'
+                sh '''
+                cd prescripto
+                sudo docker-compose down || true
+                sudo docker-compose up -d --build
+                echo Deployment completed successfully!
+                echo frontend:- user.thesahilsuman.online
+                echo admin:- admin.thesailsuman.online
+                '''
             }
         }
 
-        stage('Run Container') {
+        stage("Reverse proxy $ ssl setup") {
             steps {
-                sh 'docker run -d -p 3000:3000 my-app'
+                sh '''
+                cd prescripto
+                sudo chmod +x deploy.sh
+                ./deploy.sh
+                '''
             }
         }
     }

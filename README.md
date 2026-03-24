@@ -14,7 +14,7 @@
 
 **Prescripto** is a full-stack doctor appointment booking web application that streamlines the interaction between patients, doctors, and administrators.
 
-It provides a seamless experience for booking, managing, and tracking appointments — backed by a scalable backend and intuitive dashboards.
+It provides a seamless experience for booking, managing, and tracking appointments — backed by a scalable backend and intuitive dashboards. 
 
 ---
 

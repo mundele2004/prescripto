@@ -38,7 +38,7 @@ pipeline {
             steps {
                 sh '''
                 cd prescripto
-                docker-compose down --remove-orphans
+                docker-compose down --rmi all -v
                 docker system prune -f
                 docker-compose build --no-cache
                 docker-compose up -d

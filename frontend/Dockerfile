@@ -11,4 +11,4 @@ EXPOSE 5173
 
 # Run Vite dev server with --host to allow external access
 # pm2-runtime runs npm script "dev" in foreground
-CMD ["pm2-runtime", "npm", "--name", "frontend", "--", "run", "dev", "--", "--host"]
+CMD ["pm2-runtime", "npm", "--name", "frontend", "--", "run", "dev", "--", "--host", "--port", "5173"]

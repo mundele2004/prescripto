@@ -12,6 +12,7 @@ fi
 if ! command -v docker &> /dev/null; then
     sudo apt install docker.io docker-compose -y 
     sudo usermod -aG docker $USER
+    newgrp docker
     sudo systemctl enable docker
     sudo systemctl start docker
     if systemctl is-active --quiet docker; then

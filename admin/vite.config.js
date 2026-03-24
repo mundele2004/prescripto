@@ -7,6 +7,7 @@ export default defineConfig({
   plugins: [react()],
   server:{
     host: true,
+    strictPort: true,
     port: process.env.PORT,
     allowedHosts: [process.env.VITE_ADMIN_URL]
 }

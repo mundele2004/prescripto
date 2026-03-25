@@ -42,7 +42,6 @@ pipeline {
                 docker system prune -f
                 docker-compose build --no-cache
                 docker-compose up -d
-                sleep 5
                 docker-compose ps
                 echo "Deployment completed successfully!"
                 echo "frontend:- user.thesahilsuman.online"

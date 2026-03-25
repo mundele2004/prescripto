@@ -19,7 +19,7 @@ else
     echo "Ngnix not Running.... and Exiting..."
     exit 1
 fi
-
+   
 
 sudo tee /etc/nginx/sites-available/prescripto > /dev/null <<EOF
 server {

@@ -3,7 +3,7 @@ set -euo pipefail
 
 sudo apt update    # to hide output and error
 sudo apt upgrade -y 
-
+  
 
 if ! command -v git &> /dev/null; then
     sudo apt install git -y 
